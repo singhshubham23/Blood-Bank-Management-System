@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect } from "react";
+import React, { createContext, useState, useEffect, useRef } from "react";
 import api from "../api/axios";
 
 export const AuthContext = createContext();
@@ -11,6 +11,7 @@ export const AuthProvider = ({ children }) => {
 
   const [token, setToken] = useState(() => localStorage.getItem("token"));
   const [loadingAuth, setLoadingAuth] = useState(true);
+  const profileRequestToken = useRef(null);
 
   useEffect(() => {
     if (token) {
@@ -26,6 +27,11 @@ export const AuthProvider = ({ children }) => {
       return;
     }
 
+    // Avoid duplicate /auth/me calls when login updates the token and the
+    // token effect runs at the same time (especially in React Strict Mode).
+    if (profileRequestToken.current === token) return;
+    profileRequestToken.current = token;
+
     try {
       const res = await api.get("/auth/me");
 
@@ -34,11 +40,20 @@ export const AuthProvider = ({ children }) => {
       setUser(actualUser);
       localStorage.setItem("user", JSON.stringify(actualUser));
     } catch (err) {
-      console.error("❌ Profile fetch failed:", err);
+      if (err?.response?.status === 401) {
+        setToken(null);
+        delete api.defaults.headers.common["Authorization"];
+      } else {
+        console.error("Profile fetch failed:", err);
+      }
       setUser(null);
+      localStorage.removeItem("token");
       localStorage.removeItem("user");
     } finally {
       setLoadingAuth(false);
+      if (profileRequestToken.current === token) {
+        profileRequestToken.current = null;
+      }
     }
   };
 
@@ -51,16 +66,11 @@ export const AuthProvider = ({ children }) => {
       const res = await api.post("/auth/login", { email, password });
 
       const newToken = res.data.token;
+      setLoadingAuth(true);
       setToken(newToken);
       localStorage.setItem("token", newToken);
 
       api.defaults.headers.common["Authorization"] = `Bearer ${newToken}`;
-
-      const profileRes = await api.get("/auth/me");
-      const actualUser = profileRes.data.user;
-
-      setUser(actualUser);
-      localStorage.setItem("user", JSON.stringify(actualUser));
 
       return true;
     } catch (err) {

@@ -266,7 +266,7 @@ export default function Dashboard() {
       {/* ── Content Grid ── */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
         {/* Chart Card */}
-        <div className="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-100/80 shadow-sm flex flex-col justify-between">
+        <div className="lg:col-span-2 min-w-0 bg-white rounded-2xl p-5 border border-slate-100/80 shadow-sm flex flex-col justify-between">
           <div className="flex justify-between items-center mb-5">
             <div>
               <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Donation & Request Activity</h3>
@@ -278,7 +278,7 @@ export default function Dashboard() {
           </div>
           
           {/* Recharts AreaChart with Fallback Empty State */}
-          <div className="h-64 relative w-full flex items-center justify-center">
+          <div className="h-64 min-h-64 min-w-0 relative w-full flex items-center justify-center">
             {isChartEmpty && (
               <div className="absolute inset-0 bg-white/50 backdrop-blur-[2px] rounded-xl z-10 flex flex-col items-center justify-center text-center p-4">
                 <div className="w-11 h-11 bg-rose-50 rounded-full flex items-center justify-center text-rose-500 mb-2">
@@ -289,7 +289,7 @@ export default function Dashboard() {
               </div>
             )}
             
-            <ResponsiveContainer width="100%" height="100%">
+            <ResponsiveContainer width="100%" height={256} minWidth={0}>
               <AreaChart
                 data={isChartEmpty ? [
                   { name: "Month 1", Donations: 1, Requests: 0 },

@@ -17,11 +17,10 @@ api.interceptors.request.use((config) => {
 
 // Response interceptor: can handle global errors
 api.interceptors.response.use((res) => res, (err) => {
-  // optionally handle 401 -> logout
+  // Remove credentials when the backend rejects an expired/invalid session.
   if (err?.response?.status === 401) {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
-    // Optionally redirect
   }
   return Promise.reject(err);
 });
