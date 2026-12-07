@@ -50,6 +50,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(morgan("dev"));
+app.set("trust proxy", 1);
 
 const authLimiter = rateLimit({ windowMs: 60 * 100000, max: 100 });
 app.use("/api/auth", authLimiter);
