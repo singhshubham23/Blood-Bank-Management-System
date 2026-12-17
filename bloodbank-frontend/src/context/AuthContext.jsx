@@ -21,6 +21,18 @@ export const AuthProvider = ({ children }) => {
     }
   }, [token]);
 
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      setToken(null);
+      setUser(null);
+      setLoadingAuth(false);
+      profileRequestToken.current = null;
+      delete api.defaults.headers.common["Authorization"];
+    };
+    window.addEventListener("bloodbank:unauthorized", handleUnauthorized);
+    return () => window.removeEventListener("bloodbank:unauthorized", handleUnauthorized);
+  }, []);
+
   const fetchProfile = async () => {
     if (!token) {
       setLoadingAuth(false);
@@ -42,13 +54,13 @@ export const AuthProvider = ({ children }) => {
     } catch (err) {
       if (err?.response?.status === 401) {
         setToken(null);
+        setUser(null);
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
         delete api.defaults.headers.common["Authorization"];
       } else {
         console.error("Profile fetch failed:", err);
       }
-      setUser(null);
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
     } finally {
       setLoadingAuth(false);
       if (profileRequestToken.current === token) {
@@ -66,6 +78,7 @@ export const AuthProvider = ({ children }) => {
       const res = await api.post("/auth/login", { email, password });
 
       const newToken = res.data.token;
+      if (!newToken) throw new Error("Login response did not contain an authentication token.");
       setLoadingAuth(true);
       setToken(newToken);
       localStorage.setItem("token", newToken);

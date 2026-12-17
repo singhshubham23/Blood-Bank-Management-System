@@ -3,8 +3,9 @@ import bcrypt from "bcrypt";
 import { connectDB } from "../config/db";
 import User from "../models/User";
 import generateUniqueId from "../utils/generateUniqueId";
+import { UserRole } from "../types";
 
-async function seedUser(role: string, name: string, emailEnv: string, passEnv: string, location: string) {
+async function seedUser(role: UserRole, name: string, emailEnv: string, passEnv: string, location: string) {
   const email = process.env[emailEnv];
   const password = process.env[passEnv];
 

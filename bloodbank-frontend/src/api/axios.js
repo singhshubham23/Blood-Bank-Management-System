@@ -1,7 +1,13 @@
 import axios from "axios";
 
+const configuredBaseURL = (import.meta.env.VITE_API_URL?.trim() || "http://localhost:5000/api").replace(/\/+$/, "");
+const baseURL = /\/api$/i.test(configuredBaseURL)
+  ? configuredBaseURL
+  : `${configuredBaseURL}/api`;
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+  baseURL,
+  withCredentials: true,
 });
 
 // Request interceptor: attach token
@@ -11,7 +17,9 @@ api.interceptors.request.use((config) => {
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
-  } catch (e) {}
+  } catch {
+    // Local storage can be unavailable in restricted browser contexts.
+  }
   return config;
 }, (err) => Promise.reject(err));
 
@@ -21,6 +29,9 @@ api.interceptors.response.use((res) => res, (err) => {
   if (err?.response?.status === 401) {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event("bloodbank:unauthorized"));
+    }
   }
   return Promise.reject(err);
 });

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-export default function AuthForm({ mode = "login", onSubmit }) {
+export default function AuthForm({ mode = "login", onSubmit, error = "" }) {
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -23,6 +23,16 @@ export default function AuthForm({ mode = "login", onSubmit }) {
   return (
     <div className="auth-form-content">
           <form onSubmit={submit} className="auth-form">
+            {error && (
+              <div
+                id="auth-error"
+                className="mb-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700"
+                role="alert"
+                aria-live="polite"
+              >
+                {error}
+              </div>
+            )}
             {mode === "register" && (
               <div className="mb-3">
                 <label htmlFor="auth-name" className="form-label fw-bold text-secondary small text-uppercase">Full Name</label>

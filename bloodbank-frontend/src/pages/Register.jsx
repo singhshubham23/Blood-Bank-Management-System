@@ -1,19 +1,22 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import AuthForm from "../components/AuthForm";
 import { AuthContext } from "../context/AuthContext";
 import { Link, useNavigate } from "react-router-dom";
+import authErrorMessage from "../utils/authErrorMessage";
 
 export default function Register() {
   const { register } = useContext(AuthContext);
   const nav = useNavigate();
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleRegister = async (data) => {
+    setErrorMessage("");
     try {
       await register(data);
       alert("Registered successfully. Please login.");
       nav("/login");
     } catch (err) {
-      alert(err?.response?.data?.message || "Registration failed");
+      setErrorMessage(authErrorMessage(err, "register"));
     }
   };
 
@@ -33,7 +36,7 @@ export default function Register() {
             <h2>Create your account</h2>
             <p>Tell us a little about yourself to get started.</p>
           </div>
-          <AuthForm mode="register" onSubmit={handleRegister} />
+          <AuthForm mode="register" onSubmit={handleRegister} error={errorMessage} />
           <div className="auth-switch">
             Already have an account? <Link to="/login">Sign in</Link>
           </div>

@@ -26,7 +26,14 @@ router.post(
   authController.register
 );
 
-router.post("/login", authController.login);
+router.post(
+  "/login",
+  [
+    body("email").isEmail().withMessage("Enter a valid email address"),
+    body("password").isString().notEmpty().withMessage("Password is required"),
+  ],
+  authController.login,
+);
 router.get("/me", ensureAuth, authController.me);
 router.put("/update", ensureAuth, upload.single("profilePicture"), authController.updateProfile);
 

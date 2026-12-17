@@ -1,18 +1,21 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import AuthForm from "../components/AuthForm";
 import { AuthContext } from "../context/AuthContext";
 import { useNavigate, Link } from "react-router-dom";
+import authErrorMessage from "../utils/authErrorMessage";
 
 export default function Login() {
   const { login } = useContext(AuthContext);
   const navigate = useNavigate();
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleLogin = async ({ email, password }) => {
+    setErrorMessage("");
     try {
       await login(email, password);
       navigate("/dashboard");
     } catch (err) {
-      alert(err?.response?.data?.error || "Login failed");
+      setErrorMessage(authErrorMessage(err, "login"));
     }
   };
 
@@ -32,7 +35,7 @@ export default function Login() {
             <h2>Sign in to BloodBank</h2>
             <p>Enter your details to continue to your account.</p>
           </div>
-          <AuthForm mode="login" onSubmit={handleLogin} />
+          <AuthForm mode="login" onSubmit={handleLogin} error={errorMessage} />
           <div className="auth-switch">
             New to BloodBank? <Link to="/register">Create an account</Link>
           </div>
