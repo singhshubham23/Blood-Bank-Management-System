@@ -21,26 +21,18 @@ export default function AuthForm({ mode = "login", onSubmit }) {
   };
 
   return (
-    <div className="container d-flex justify-content-center align-items-center min-vh-75 my-4">
-      <div
-        className="card shadow-sm border-0 rounded-4 w-100"
-        style={{ maxWidth: "450px" }}
-      >
-        <div className="card-body p-4">
-          <h4 className="text-center fw-bold text-danger mb-4">
-            {mode === "login" ? "Welcome Back!" : "Create Account"}
-          </h4>
-
-          <form onSubmit={submit}>
+    <div className="auth-form-content">
+          <form onSubmit={submit} className="auth-form">
             {mode === "register" && (
               <div className="mb-3">
-                <label className="form-label fw-bold text-secondary small text-uppercase">Full Name</label>
+                <label htmlFor="auth-name" className="form-label fw-bold text-secondary small text-uppercase">Full Name</label>
                 <div className="input-group shadow-sm">
                   <span className="input-group-text bg-white border-end-0 text-danger">
                     <i className="bi bi-person-fill"></i>
                   </span>
                   <input
                     name="name"
+                    id="auth-name"
                     type="text"
                     className="form-control border-start-0"
                     placeholder="Your full name"
@@ -53,13 +45,14 @@ export default function AuthForm({ mode = "login", onSubmit }) {
             )}
 
             <div className="mb-3">
-              <label className="form-label fw-bold text-secondary small text-uppercase">Email Address</label>
+              <label htmlFor="auth-email" className="form-label fw-bold text-secondary small text-uppercase">Email Address</label>
               <div className="input-group shadow-sm">
                 <span className="input-group-text bg-white border-end-0 text-danger">
                   <i className="bi bi-envelope-fill"></i>
                 </span>
                 <input
                   name="email"
+                  id="auth-email"
                   type="email"
                   className="form-control border-start-0"
                   placeholder="example@gmail.com"
@@ -71,13 +64,14 @@ export default function AuthForm({ mode = "login", onSubmit }) {
             </div>
 
             <div className="mb-3">
-              <label className="form-label fw-bold text-secondary small text-uppercase">Password</label>
+              <label htmlFor="auth-password" className="form-label fw-bold text-secondary small text-uppercase">Password</label>
               <div className="input-group shadow-sm">
                 <span className="input-group-text bg-white border-end-0 text-danger">
                   <i className="bi bi-lock-fill"></i>
                 </span>
                 <input
                   name="password"
+                  id="auth-password"
                   type={showPassword ? "text" : "password"}
                   className="form-control border-start-0 border-end-0"
                   placeholder="Enter password"
@@ -99,13 +93,14 @@ export default function AuthForm({ mode = "login", onSubmit }) {
             {mode === "register" && (
               <>
                 <div className="mb-3">
-                  <label className="form-label fw-bold text-secondary small text-uppercase">Phone Number</label>
+                  <label htmlFor="auth-phone" className="form-label fw-bold text-secondary small text-uppercase">Phone Number</label>
                   <div className="input-group shadow-sm">
                     <span className="input-group-text bg-white border-end-0 text-danger">
                       <i className="bi bi-telephone-fill"></i>
                     </span>
                     <input
                       name="phone"
+                      id="auth-phone"
                       type="tel"
                       className="form-control border-start-0"
                       placeholder="10-digit phone"
@@ -118,13 +113,14 @@ export default function AuthForm({ mode = "login", onSubmit }) {
                 </div>
 
                 <div className="mb-3">
-                  <label className="form-label fw-bold text-secondary small text-uppercase">Address</label>
+                  <label htmlFor="auth-address" className="form-label fw-bold text-secondary small text-uppercase">Address</label>
                   <div className="input-group shadow-sm">
                     <span className="input-group-text bg-white border-end-0 text-danger align-items-start pt-2">
                       <i className="bi bi-geo-alt-fill"></i>
                     </span>
                     <textarea
                       name="address"
+                      id="auth-address"
                       className="form-control border-start-0"
                       placeholder="Enter full address"
                       rows="2"
@@ -136,13 +132,14 @@ export default function AuthForm({ mode = "login", onSubmit }) {
                 </div>
 
                 <div className="mb-4">
-                  <label className="form-label fw-bold text-secondary small text-uppercase">Blood Group</label>
+                  <label htmlFor="auth-blood-group" className="form-label fw-bold text-secondary small text-uppercase">Blood Group</label>
                   <div className="input-group shadow-sm">
                     <span className="input-group-text bg-white border-end-0 text-danger">
                       <i className="bi bi-droplet-fill"></i>
                     </span>
                     <select
                       name="bloodGroup"
+                      id="auth-blood-group"
                       className="form-select border-start-0"
                       required
                       value={form.bloodGroup}
@@ -177,8 +174,6 @@ export default function AuthForm({ mode = "login", onSubmit }) {
               )}
             </button>
           </form>
-        </div>
-      </div>
     </div>
   );
 }

@@ -165,7 +165,7 @@ export default function Profile() {
                   right: "0",
                   width: "30px",
                   height: "30px",
-                  border: "2px solid #dc3545",
+                  border: "2px solid #F20D43",
                 }}
               >
                 <i className="bi bi-camera-fill text-danger" style={{ fontSize: "14px" }}></i>

@@ -303,31 +303,31 @@ export default function Dashboard() {
               >
                 <defs>
                   <linearGradient id="colorDonations" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#ef4444" stopOpacity={0.15}/>
-                    <stop offset="95%" stopColor="#ef4444" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="#F20D43" stopOpacity={0.15}/>
+                    <stop offset="95%" stopColor="#F20D43" stopOpacity={0}/>
                   </linearGradient>
                   <linearGradient id="colorRequests" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#f97316" stopOpacity={0.15}/>
-                    <stop offset="95%" stopColor="#f97316" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="#C8103D" stopOpacity={0.15}/>
+                    <stop offset="95%" stopColor="#C8103D" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#F0E4E9" vertical={false} />
                 <XAxis 
                   dataKey="name" 
                   tickLine={false} 
                   axisLine={false}
-                  tick={{ fontSize: 10, fill: "#94a3b8", fontWeight: 600 }}
+                  tick={{ fontSize: 10, fill: "#8791A5", fontWeight: 600 }}
                 />
                 <YAxis 
                   tickLine={false}
                   axisLine={false}
-                  tick={{ fontSize: 10, fill: "#94a3b8", fontWeight: 600 }}
+                  tick={{ fontSize: 10, fill: "#8791A5", fontWeight: 600 }}
                 />
                 <Tooltip content={<CustomTooltip />} />
                 <Area 
                   type="monotone" 
                   dataKey="Donations" 
-                  stroke="#ef4444" 
+                  stroke="#F20D43" 
                   strokeWidth={3} 
                   fillOpacity={1} 
                   fill="url(#colorDonations)" 
@@ -335,7 +335,7 @@ export default function Dashboard() {
                 <Area 
                   type="monotone" 
                   dataKey="Requests" 
-                  stroke="#f97316" 
+                  stroke="#C8103D" 
                   strokeWidth={3} 
                   fillOpacity={1} 
                   fill="url(#colorRequests)" 

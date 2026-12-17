@@ -69,7 +69,7 @@ export default function OrgProfile() {
 
   return (
     <div className="container py-4 d-flex justify-content-center"
-      style={{ background: "#f4f8ff", minHeight: "100vh" }}>
+      style={{ background: "#FFF5F8", minHeight: "100vh" }}>
 
       <div className="card shadow-lg border-0 p-4 rounded-4 w-100" style={{ maxWidth: 500 }}>
         <div className="text-center mb-3">
@@ -96,7 +96,7 @@ export default function OrgProfile() {
                 style={{
                   bottom: "0", right: "0",
                   width: "28px", height: "28px",
-                  border: "2px solid #0d6efd",
+                  border: "2px solid #F20D43",
                 }}
               >
                 <i className="bi bi-camera-fill text-primary" style={{ fontSize: "12px" }}></i>

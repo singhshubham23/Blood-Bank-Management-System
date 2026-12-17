@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
 import AuthForm from "../components/AuthForm";
 import { AuthContext } from "../context/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function Register() {
   const { register } = useContext(AuthContext);
@@ -18,38 +18,26 @@ export default function Register() {
   };
 
   return (
-    <div
-      className="d-flex justify-content-center align-items-center min-vh-100"
-      style={{
-        background: "linear-gradient(135deg, #ff4b5c 0%, #ff6f61 100%)",
-      }}
-    >
-      <div className="col-12 col-sm-10 col-md-6 col-lg-5">
-        <div className="card shadow-lg border-0 rounded-4 overflow-hidden">
-          
-          <div className="bg-danger text-center py-4">
-            <i className="bi bi-droplet-fill text-white display-4 mb-2 animate__animated animate__bounce animate__infinite"></i>
-            <h2 className="text-white fw-bold m-0">Create Account</h2>
+    <div className="auth-page auth-page-register">
+      <div className="auth-shell">
+        <section className="auth-story">
+          <Link to="/" className="auth-brand"><i className="bi bi-droplet-fill" /> BloodBank</Link>
+          <span className="auth-kicker">MAKE A DIFFERENCE</span>
+          <h1>Good things happen<br />when we show up.</h1>
+          <p>Create your account to connect with local donors, care organizations, and the people who make help possible.</p>
+          <div className="auth-story-note"><i className="bi bi-heart-pulse" /> Your next step could help save a life</div>
+        </section>
+        <section className="auth-panel auth-panel-register">
+          <div className="auth-panel-heading">
+            <span className="auth-icon"><i className="bi bi-person-plus" /></span>
+            <h2>Create your account</h2>
+            <p>Tell us a little about yourself to get started.</p>
           </div>
-
-          <div className="card-body p-4">
-            <AuthForm mode="register" onSubmit={handleRegister} />
-
-            <div className="text-center mt-3">
-              <small className="text-muted">
-                Already have an account?{" "}
-                <a href="/login" className="text-danger fw-semibold">
-                  Login
-                </a>
-              </small>
-            </div>
+          <AuthForm mode="register" onSubmit={handleRegister} />
+          <div className="auth-switch">
+            Already have an account? <Link to="/login">Sign in</Link>
           </div>
-        </div>
-
-        {/* Optional Footer Text */}
-        <div className="text-center text-white mt-4">
-          <small>BloodBank © 2025. Donate Blood, Save Lives.</small>
-        </div>
+        </section>
       </div>
     </div>
   );

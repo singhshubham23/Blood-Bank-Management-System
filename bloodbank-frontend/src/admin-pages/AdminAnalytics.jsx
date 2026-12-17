@@ -9,24 +9,24 @@ import {
 } from "recharts";
 
 const BLOOD_COLORS = {
-  "A+": "#e74c3c",
-  "A-": "#c0392b",
-  "B+": "#3498db",
-  "B-": "#2980b9",
-  "O+": "#2ecc71",
-  "O-": "#27ae60",
-  "AB+": "#9b59b6",
-  "AB-": "#8e44ad",
+  "A+": "#F20D43",
+  "A-": "#C8103D",
+  "B+": "#10172A",
+  "B-": "#48536D",
+  "O+": "#16A34A",
+  "O-": "#8791A5",
+  "AB+": "#FAD5E1",
+  "AB-": "#C8103D",
 };
 
 const STATUS_COLORS = {
-  PENDING: "#f39c12",
-  APPROVED: "#2ecc71",
-  REJECTED: "#e74c3c",
-  COMPLETED: "#3498db",
+  PENDING: "#FAD5E1",
+  APPROVED: "#16A34A",
+  REJECTED: "#F20D43",
+  COMPLETED: "#10172A",
 };
 
-const PIE_COLORS = ["#e74c3c", "#c0392b", "#3498db", "#2980b9", "#2ecc71", "#27ae60", "#9b59b6", "#8e44ad"];
+const PIE_COLORS = ["#F20D43", "#C8103D", "#10172A", "#48536D", "#16A34A", "#8791A5", "#FAD5E1", "#FCE5ED"];
 
 export default function AdminAnalytics() {
   const { user } = useContext(AuthContext);
@@ -82,7 +82,7 @@ export default function AdminAnalytics() {
       {/* Header */}
       <div
         className="text-white text-center py-4 shadow"
-        style={{ background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)" }}
+        style={{ background: "linear-gradient(135deg, #10172A 0%, #C8103D 100%)" }}
       >
         <h2 className="fw-bold mb-1">
           <i className="bi bi-graph-up-arrow me-2"></i>Analytics Dashboard
@@ -90,20 +90,20 @@ export default function AdminAnalytics() {
         <p className="mb-0 opacity-75">Real-time insights into blood bank operations</p>
       </div>
 
-      <div className="container py-4">
+      <div className="mx-auto w-full max-w-[1400px] px-4 py-5 sm:px-5 lg:px-6">
         {/* Summary Stats Cards */}
         {summary && (
-          <div className="row g-3 mb-4">
+          <div className="mb-4 grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-5">
             {[
-              { label: "Total Users", value: summary.totalUsers, icon: "bi-people-fill", color: "#3498db", bg: "#ebf5fb" },
-              { label: "Organisations", value: summary.totalOrganisations, icon: "bi-hospital-fill", color: "#2ecc71", bg: "#eafaf1" },
-              { label: "Total Donations", value: `${summary.totalDonations} units`, icon: "bi-droplet-fill", color: "#e74c3c", bg: "#fdedec" },
-              { label: "Pending Requests", value: summary.pendingRequests, icon: "bi-clock-fill", color: "#f39c12", bg: "#fef9e7" },
-              { label: "Total Requests", value: summary.totalRequests, icon: "bi-card-checklist", color: "#9b59b6", bg: "#f4ecf7" },
+              { label: "Total Users", value: summary.totalUsers, icon: "bi-people-fill", color: "#10172A", bg: "#FCE5ED" },
+              { label: "Organisations", value: summary.totalOrganisations, icon: "bi-hospital-fill", color: "#16A34A", bg: "#FFF5F8" },
+              { label: "Total Donations", value: `${summary.totalDonations} units`, icon: "bi-droplet-fill", color: "#F20D43", bg: "#FFF5F8" },
+              { label: "Pending Requests", value: summary.pendingRequests, icon: "bi-clock-fill", color: "#C8103D", bg: "#FAD5E1" },
+              { label: "Total Requests", value: summary.totalRequests, icon: "bi-card-checklist", color: "#48536D", bg: "#FCE5ED" },
             ].map((stat, i) => (
-              <div key={i} className="col-6 col-md">
+              <div key={i} className="min-w-0">
                 <div
-                  className="card border-0 shadow-sm rounded-4 p-3 h-100"
+                  className="card border-0 shadow-sm rounded-4 p-3"
                   style={{ background: stat.bg }}
                 >
                   <div className="d-flex align-items-center gap-3">
@@ -125,16 +125,16 @@ export default function AdminAnalytics() {
         )}
 
         {/* Row 1: Blood Group Distribution + Request Status */}
-        <div className="row g-4 mb-4">
+        <div className="mb-4 grid grid-cols-1 gap-4 xl:grid-cols-12">
           {/* Blood Group Distribution — Bar Chart */}
-          <div className="col-lg-7">
-            <div className="card border-0 shadow-sm rounded-4 p-4 h-100">
+          <div className="min-w-0 xl:col-span-7">
+            <div className="card border-0 shadow-sm rounded-4 p-3 h-100 sm:p-4">
               <h5 className="fw-bold mb-3">
                 <i className="bi bi-bar-chart-fill text-danger me-2"></i>
                 Blood Group Distribution (All Institutes)
               </h5>
               {inventoryData.length > 0 ? (
-                <ResponsiveContainer width="100%" height={300}>
+                <ResponsiveContainer width="100%" height={240}>
                   <BarChart data={inventoryData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
                     <XAxis dataKey="group" tick={{ fontSize: 13, fontWeight: 600 }} />
@@ -156,14 +156,14 @@ export default function AdminAnalytics() {
           </div>
 
           {/* Request Status Distribution — Pie Chart */}
-          <div className="col-lg-5">
-            <div className="card border-0 shadow-sm rounded-4 p-4 h-100">
+          <div className="min-w-0 xl:col-span-5">
+            <div className="card border-0 shadow-sm rounded-4 p-3 h-100 sm:p-4">
               <h5 className="fw-bold mb-3">
                 <i className="bi bi-pie-chart-fill text-primary me-2"></i>
                 Request Status
               </h5>
               {requestByStatus.length > 0 ? (
-                <ResponsiveContainer width="100%" height={300}>
+                <ResponsiveContainer width="100%" height={240}>
                   <PieChart>
                     <Pie
                       data={requestByStatus}
@@ -192,34 +192,34 @@ export default function AdminAnalytics() {
         </div>
 
         {/* Row 2: Donation Trends + Transaction Volume */}
-        <div className="row g-4 mb-4">
+        <div className="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
           {/* Monthly Donation Trends — Area Chart */}
-          <div className="col-lg-6">
-            <div className="card border-0 shadow-sm rounded-4 p-4 h-100">
+          <div className="min-w-0">
+            <div className="card border-0 shadow-sm rounded-4 p-3 h-100 sm:p-4">
               <h5 className="fw-bold mb-3">
                 <i className="bi bi-graph-up text-success me-2"></i>
                 Monthly Donation Trends
               </h5>
               {donationTrends.length > 0 ? (
-                <ResponsiveContainer width="100%" height={280}>
+                <ResponsiveContainer width="100%" height={220}>
                   <AreaChart data={donationTrends} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
                     <defs>
                       <linearGradient id="donationGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#2ecc71" stopOpacity={0.3} />
-                        <stop offset="95%" stopColor="#2ecc71" stopOpacity={0} />
+                        <stop offset="5%" stopColor="#16A34A" stopOpacity={0.3} />
+                        <stop offset="95%" stopColor="#16A34A" stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#F0E4E9" />
                     <XAxis dataKey="month" tick={{ fontSize: 11 }} />
                     <YAxis tick={{ fontSize: 12 }} />
                     <Tooltip contentStyle={{ borderRadius: 12, border: "none", boxShadow: "0 4px 15px rgba(0,0,0,.1)" }} />
                     <Area
                       type="monotone"
                       dataKey="donations"
-                      stroke="#2ecc71"
+                      stroke="#16A34A"
                       strokeWidth={3}
                       fill="url(#donationGradient)"
-                      dot={{ r: 4, fill: "#2ecc71" }}
+                      dot={{ r: 4, fill: "#16A34A" }}
                     />
                   </AreaChart>
                 </ResponsiveContainer>
@@ -230,22 +230,22 @@ export default function AdminAnalytics() {
           </div>
 
           {/* Transaction Volume — Stacked Bar (IN vs OUT) */}
-          <div className="col-lg-6">
-            <div className="card border-0 shadow-sm rounded-4 p-4 h-100">
+          <div className="min-w-0">
+            <div className="card border-0 shadow-sm rounded-4 p-3 h-100 sm:p-4">
               <h5 className="fw-bold mb-3">
                 <i className="bi bi-arrow-left-right text-info me-2"></i>
                 Transaction Volume (IN vs OUT)
               </h5>
               {txVolume.length > 0 ? (
-                <ResponsiveContainer width="100%" height={280}>
+                <ResponsiveContainer width="100%" height={220}>
                   <BarChart data={txVolume} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#F0E4E9" />
                     <XAxis dataKey="month" tick={{ fontSize: 11 }} />
                     <YAxis tick={{ fontSize: 12 }} />
                     <Tooltip contentStyle={{ borderRadius: 12, border: "none", boxShadow: "0 4px 15px rgba(0,0,0,.1)" }} />
                     <Legend />
-                    <Bar dataKey="IN" stackId="a" fill="#2ecc71" radius={[0, 0, 0, 0]} name="Blood In" />
-                    <Bar dataKey="OUT" stackId="a" fill="#e74c3c" radius={[8, 8, 0, 0]} name="Blood Out" />
+                    <Bar dataKey="IN" stackId="a" fill="#16A34A" radius={[0, 0, 0, 0]} name="Blood In" />
+                    <Bar dataKey="OUT" stackId="a" fill="#F20D43" radius={[8, 8, 0, 0]} name="Blood Out" />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
@@ -256,15 +256,15 @@ export default function AdminAnalytics() {
         </div>
 
         {/* Row 3: Most Requested Blood Types */}
-        <div className="row g-4 mb-4">
-          <div className="col-lg-6">
-            <div className="card border-0 shadow-sm rounded-4 p-4 h-100">
+        <div className="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="min-w-0">
+            <div className="card border-0 shadow-sm rounded-4 p-3 h-100 sm:p-4">
               <h5 className="fw-bold mb-3">
                 <i className="bi bi-droplet-half text-danger me-2"></i>
                 Most Requested Blood Types
               </h5>
               {requestByGroup.length > 0 ? (
-                <ResponsiveContainer width="100%" height={280}>
+                <ResponsiveContainer width="100%" height={220}>
                   <PieChart>
                     <Pie
                       data={requestByGroup}
@@ -290,8 +290,8 @@ export default function AdminAnalytics() {
           </div>
 
           {/* Quick Stats Table */}
-          <div className="col-lg-6">
-            <div className="card border-0 shadow-sm rounded-4 p-4 h-100">
+          <div className="min-w-0">
+            <div className="card border-0 shadow-sm rounded-4 p-3 h-100 sm:p-4">
               <h5 className="fw-bold mb-3">
                 <i className="bi bi-table text-secondary me-2"></i>
                 Inventory Breakdown

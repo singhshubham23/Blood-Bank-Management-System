@@ -1,260 +1,52 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 
 export default function Navbar() {
   const { user, logout, loadingAuth } = useContext(AuthContext);
+  const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
-
-  const isActive = (path) =>
-    location.pathname === path
-      ? "active fw-bold text-light"
-      : "text-light opacity-75";
-  const isInventoryActive =
-    location.pathname === "/inventory" || location.pathname === "/admin/inventory";
-  const isGlobalInventoryActive = location.pathname === "/global-inventory";
-
   if (loadingAuth) return null;
 
   const isAdmin = user?.role === "admin";
-  const isOrg = user?.role === "organisation"; // hospital/org
-  const isNormalUser = user && !isAdmin && !isOrg;
+  const isOrg = ["organisation", "hospital"].includes(user?.role);
+  const links = user
+    ? isAdmin
+      ? [["Home", "/"], ["Dashboard", "/admin/dashboard"], ["Requests", "/admin/requests"], ["Inventory", "/admin/inventory"], ["Analytics", "/admin/analytics"], ["Nearby Help", "/nearby-help"]]
+      : isOrg
+        ? [["Home", "/"], ["Dashboard", "/org/dashboard"], ["Requests", "/org/requests"], ["Transactions", "/org/transactions"], ["Inventory", "/inventory"], ["Nearby Help", "/nearby-help"]]
+        : [["Home", "/"], ["Dashboard", "/dashboard"], ["My Requests", "/requests"], ["Transactions", "/transactions"], ["Nearby Help", "/nearby-help"]]
+    : [["Home", "/"]];
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-danger shadow-sm sticky-top py-2">
-      <div className="container-fluid">
-
-        {/* Brand */}
-        <Link className="navbar-brand d-flex align-items-center fw-bold text-light" to="/">
-          <i className="bi bi-droplet-fill me-2 fs-4 animate__animated animate__pulse animate__infinite"></i>
+    <header className="sticky top-0 z-50 border-b border-rose-100 bg-white/95 text-slate-900 shadow-sm shadow-slate-900/5 backdrop-blur-xl">
+      <div className="flex min-h-16 w-full items-center justify-between gap-4 px-5 sm:px-8 xl:px-12">
+        <Link to="/" className="flex shrink-0 items-center gap-2 text-lg font-extrabold tracking-tight text-slate-900 no-underline">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-rose-600 text-white shadow-sm shadow-rose-600/20"><i className="bi bi-droplet-fill" /></span>
           BloodBank
         </Link>
-
-        {/* Mobile Toggle */}
-        <button
-          className="navbar-toggler border-0 shadow-none"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarMenu"
-        >
-          <span className="navbar-toggler-icon"></span>
+        <button type="button" className="grid h-10 w-10 place-items-center rounded-xl border border-rose-100 bg-rose-50 text-lg text-rose-700 lg:hidden" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+          <i className={`bi ${menuOpen ? "bi-x-lg" : "bi-list"}`} />
         </button>
-
-        {/* MENU */}
-        <div className="collapse navbar-collapse" id="navbarMenu">
-          <ul className="navbar-nav ms-auto align-items-lg-center gap-2">
-
-            {/* -------- ALWAYS VISIBLE: HOME -------- */}
-            <li className="nav-item">
-              <Link className={`nav-link ${isActive("/")}`} to="/">
-                <i className="bi bi-house-door-fill me-1"></i> Home
-              </Link>
-            </li>
-
-            {/* -------- NEARBY HELP: LOGGED-IN USERS ONLY -------- */}
-            {user && (
-              <li className="nav-item">
-                <Link className={`nav-link ${isActive("/nearby-help")}`} to="/nearby-help">
-                  <i className="bi bi-geo-alt-fill me-1 animate__animated animate__pulse animate__infinite"></i> Nearby Help
-                </Link>
-              </li>
-            )}
-
-            {user?.role === "admin" && (
-              <li className="nav-item">
-                <Link
-                  className={`nav-link ${
-                    isGlobalInventoryActive ? "active fw-bold text-light" : "text-light opacity-75"
-                  }`}
-                  to="/global-inventory"
-                >
-                  <i className="bi bi-bar-chart-line me-1"></i> Global Inventory
-                </Link>
-              </li>
-            )}
-
-            {/* -------- INVENTORY: Only Admin + Org -------- */}
-            {(isAdmin || isOrg) && (
-              <li className="nav-item">
-                <Link
-                  className={`nav-link ${isInventoryActive ? "active fw-bold text-light" : "text-light opacity-75"}`}
-                  to={isAdmin ? "/admin/inventory" : "/inventory"}
-                >
-                  <i className="bi bi-box-seam me-1"></i> Inventory
-                </Link>
-              </li>
-            )}
-
-            {/* ---------------------- ADMIN DASHBOARD ---------------------- */}
-            {isAdmin && (
-              <li className="nav-item dropdown">
-                <button
-                  className="nav-link dropdown-toggle btn btn-link text-light fw-semibold"
-                  data-bs-toggle="dropdown"
-                >
-                  <i className="bi bi-speedometer2 me-1"></i> Dashboard
-                </button>
-
-                <ul className="dropdown-menu dropdown-menu-end bb-dropdown-dark border-0 shadow">
-                  <li>
-                    <Link className="dropdown-item" to="/admin/dashboard">
-                      <i className="bi bi-speedometer2 me-2"></i> Admin Home
-                    </Link>
-                  </li>
-
-                  <li>
-                    <Link className="dropdown-item" to="/admin/requests">
-                      <i className="bi bi-check-circle me-2"></i> Approve Requests
-                    </Link>
-                  </li>
-
-                  <li>
-                    <Link className="dropdown-item" to="/admin/transactions">
-                      <i className="bi bi-cash-stack me-2"></i> Transactions
-                    </Link>
-                  </li>
-                  <li>
-                    <Link className="dropdown-item" to="/admin/inventory">
-                      <i className="bi bi-box-seam me-2"></i> Inventory
-                    </Link>
-                  </li>
-
-                  <li>
-                    <Link className="dropdown-item" to="/profile">
-                      <i className="bi bi-person-fill me-2"></i> Profile
-                    </Link>
-                  </li>
-
-                </ul>
-              </li>
-            )}
-
-            {/* ---------------------- ORGANISATION/HOSPITAL DASHBOARD ---------------------- */}
-            {isOrg && (
-              <li className="nav-item dropdown">
-                <button
-                  className="nav-link dropdown-toggle btn btn-link text-light fw-semibold"
-                  data-bs-toggle="dropdown"
-                >
-                  <i className="bi bi-speedometer2 me-1"></i> Dashboard
-                </button>
-
-                <ul className="dropdown-menu dropdown-menu-end bb-dropdown-dark border-0 shadow">
-                  <li>
-                    <Link className="dropdown-item" to="/org/dashboard">
-                      <i className="bi bi-speedometer2 me-2"></i> Org Home
-                    </Link>
-                  </li>
-
-                  <li>
-                    <Link className="dropdown-item" to="/org/requests">
-                      <i className="bi bi-card-checklist me-2"></i> Requests
-                    </Link>
-                  </li>
-
-                  <li>
-                    <Link className="dropdown-item" to="/org/transactions">
-                      <i className="bi bi-cash-stack me-2"></i> Transactions
-                    </Link>
-                  </li>
-
-                  <li>
-                    <Link className="dropdown-item" to="/profile">
-                      <i className="bi bi-person-fill me-2"></i> Profile
-                    </Link>
-                  </li>
-
-                </ul>
-              </li>
-            )}
-
-            {/* ---------------------- NORMAL USER DASHBOARD ---------------------- */}
-            {isNormalUser && (
-              <li className="nav-item dropdown">
-                <button
-                  className="nav-link dropdown-toggle btn btn-link text-light fw-semibold"
-                  data-bs-toggle="dropdown"
-                >
-                  <i className="bi bi-speedometer2 me-1"></i> Dashboard
-                </button>
-
-                <ul className="dropdown-menu dropdown-menu-end bb-dropdown-dark border-0 shadow">
-                  <li>
-                    <Link className="dropdown-item" to="/dashboard">
-                      <i className="bi bi-speedometer2 me-2"></i> Dashboard
-                    </Link>
-                  </li>
-
-                  <li>
-                    <Link className="dropdown-item" to="/requests">
-                      <i className="bi bi-card-checklist me-2"></i> My Requests
-                    </Link>
-                  </li>
-
-                  <li>
-                    <Link className="dropdown-item" to="/transactions">
-                      <i className="bi bi-cash-stack me-2"></i> My Transactions
-                    </Link>
-                  </li>
-
-                  <li>
-                    <Link className="dropdown-item" to="/profile">
-                      <i className="bi bi-person-fill me-2"></i> Profile
-                    </Link>
-                  </li>
-
-                </ul>
-              </li>
-            )}
-
-            {/* ---------------------- AUTH SECTION ---------------------- */}
-            {user ? (
-              <>
-                {/* Username */}
-                <li className="nav-item">
-                  <span className="d-flex align-items-center text-light fw-semibold">
-                    <i className="bi bi-person-circle me-2 fs-5"></i>
-                    <span className="small">
-                      {user.name}
-                      <span className="badge bg-light text-danger ms-1">
-                        {user.role}
-                      </span>
-                    </span>
-                  </span>
-                </li>
-
-                {/* Logout */}
-                <li className="nav-item">
-                  <button
-                    onClick={logout}
-                    className="btn btn-light btn-sm text-danger fw-semibold px-3"
-                  >
-                    Logout
-                  </button>
-                </li>
-              </>
-            ) : (
-              <>
-                <li className="nav-item">
-                  <Link to="/login" className="btn btn-outline-light btn-sm px-3">
-                    Login
-                  </Link>
-                </li>
-
-                <li className="nav-item">
-                  <Link
-                    to="/register"
-                    className="btn btn-light btn-sm text-danger fw-semibold px-3"
-                  >
-                    Sign Up
-                  </Link>
-                </li>
-              </>
-            )}
-
-          </ul>
-        </div>
+        <nav className={`${menuOpen ? "flex" : "hidden"} absolute left-0 right-0 top-full flex-col gap-1 border-t border-rose-100 bg-white p-4 shadow-xl lg:static lg:flex lg:flex-none lg:flex-row lg:items-center lg:gap-2 lg:justify-end lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}>
+          {links.map(([label, path]) => (
+            <Link key={path} to={path} onClick={() => setMenuOpen(false)} className={`rounded-full px-4 py-2 text-sm font-semibold no-underline transition ${location.pathname === path ? "bg-rose-100 text-rose-800" : "text-slate-600 hover:bg-rose-50 hover:text-rose-700"}`}>
+              {label}
+            </Link>
+          ))}
+          {user ? (
+            <div className="mt-2 flex items-center gap-3 border-t border-rose-100 pt-3 lg:ml-2 lg:mt-0 lg:border-l lg:border-t-0 lg:pl-4 lg:pt-0">
+              <div className="min-w-0 text-sm"><span className="block max-w-40 truncate font-bold text-slate-900">{user.name}</span><span className="text-xs capitalize text-slate-500">{user.role}</span></div>
+              <button onClick={logout} className="rounded-full bg-rose-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-rose-700">Logout</button>
+            </div>
+          ) : (
+            <div className="mt-2 flex gap-2 border-t border-rose-100 pt-3 lg:ml-2 lg:mt-0 lg:border-0 lg:pt-0">
+              <Link to="/login" onClick={() => setMenuOpen(false)} className="rounded-full border border-rose-200 px-4 py-2 text-sm font-bold text-slate-700 no-underline hover:bg-rose-50">Sign in</Link>
+              <Link to="/register" onClick={() => setMenuOpen(false)} className="rounded-full bg-rose-600 px-4 py-2 text-sm font-bold text-white no-underline hover:bg-rose-700">Join us <i className="bi bi-arrow-right-short" /></Link>
+            </div>
+          )}
+        </nav>
       </div>
-    </nav>
+    </header>
   );
 }

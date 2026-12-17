@@ -1,5 +1,6 @@
 import React, { useContext } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { ArrowLeftRight, BarChart3, Building2, Boxes, ClipboardCheck, Droplet, LayoutDashboard, LogOut, MapPin, PlusCircle, ReceiptText, Settings, UserRound } from "lucide-react";
 import { AuthContext } from "../context/AuthContext";
 
 /* ─── Nav config per role ─── */
@@ -8,17 +9,17 @@ const NAV_CONFIG = {
     {
       section: "Main",
       items: [
-        { icon: "bi-speedometer2", label: "Dashboard", path: "/dashboard" },
-        { icon: "bi-card-checklist", label: "My Requests", path: "/requests" },
-        { icon: "bi-cash-stack", label: "Transactions", path: "/transactions" },
-        { icon: "bi-plus-circle", label: "Create Request", path: "/create-request" },
+        { icon: LayoutDashboard, label: "Dashboard", path: "/dashboard" },
+        { icon: ClipboardCheck, label: "My Requests", path: "/requests" },
+        { icon: ArrowLeftRight, label: "Transactions", path: "/transactions" },
+        { icon: PlusCircle, label: "Create Request", path: "/create-request" },
       ],
     },
     {
       section: "Quick Access",
       pills: [
-        { label: "Nearby Help", path: "/nearby-help" },
-        { label: "Profile", path: "/profile" },
+        { icon: MapPin, label: "Nearby Help", path: "/nearby-help" },
+        { icon: UserRound, label: "Profile", path: "/profile" },
       ],
     },
   ],
@@ -26,25 +27,25 @@ const NAV_CONFIG = {
     {
       section: "Administration",
       items: [
-        { icon: "bi-speedometer2", label: "Dashboard", path: "/admin/dashboard" },
-        { icon: "bi-check-circle", label: "Approve Requests", path: "/admin/requests" },
-        { icon: "bi-cash-stack", label: "Transactions", path: "/admin/transactions" },
-        { icon: "bi-box-seam", label: "Inventory", path: "/admin/inventory" },
+        { icon: LayoutDashboard, label: "Dashboard", path: "/admin/dashboard" },
+        { icon: ClipboardCheck, label: "Approve Requests", path: "/admin/requests" },
+        { icon: ReceiptText, label: "Transactions", path: "/admin/transactions" },
+        { icon: Droplet, label: "Inventory", path: "/admin/inventory" },
       ],
     },
     {
       section: "Tools",
       pills: [
-        { label: "Global Inventory", path: "/global-inventory" },
-        { label: "Analytics", path: "/admin/analytics" },
-        { label: "Register Facility", path: "/admin/register-facility" },
+        { icon: Droplet, label: "Global Inventory", path: "/global-inventory" },
+        { icon: BarChart3, label: "Analytics", path: "/admin/analytics" },
+        { icon: Building2, label: "Register Facility", path: "/admin/register-facility" },
       ],
     },
     {
       section: "Account",
       items: [
-        { icon: "bi-geo-alt-fill", label: "Nearby Help", path: "/nearby-help" },
-        { icon: "bi-person-fill", label: "Profile", path: "/profile" },
+        { icon: MapPin, label: "Nearby Help", path: "/nearby-help" },
+        { icon: UserRound, label: "Profile", path: "/profile" },
       ],
     },
   ],
@@ -52,17 +53,17 @@ const NAV_CONFIG = {
     {
       section: "Organisation",
       items: [
-        { icon: "bi-speedometer2", label: "Dashboard", path: "/org/dashboard" },
-        { icon: "bi-card-checklist", label: "Requests", path: "/org/requests" },
-        { icon: "bi-cash-stack", label: "Transactions", path: "/org/transactions" },
-        { icon: "bi-box-seam", label: "Inventory", path: "/inventory" },
+        { icon: LayoutDashboard, label: "Dashboard", path: "/org/dashboard" },
+        { icon: ClipboardCheck, label: "Requests", path: "/org/requests" },
+        { icon: ArrowLeftRight, label: "Transactions", path: "/org/transactions" },
+        { icon: Boxes, label: "Inventory", path: "/inventory" },
       ],
     },
     {
       section: "Quick Access",
       pills: [
-        { label: "Nearby Help", path: "/nearby-help" },
-        { label: "Profile", path: "/profile" },
+        { icon: MapPin, label: "Nearby Help", path: "/nearby-help" },
+        { icon: UserRound, label: "Profile", path: "/profile" },
       ],
     },
   ],
@@ -70,17 +71,17 @@ const NAV_CONFIG = {
     {
       section: "Hospital",
       items: [
-        { icon: "bi-speedometer2", label: "Dashboard", path: "/org/dashboard" },
-        { icon: "bi-card-checklist", label: "Requests", path: "/org/requests" },
-        { icon: "bi-cash-stack", label: "Transactions", path: "/org/transactions" },
-        { icon: "bi-box-seam", label: "Inventory", path: "/inventory" },
+        { icon: LayoutDashboard, label: "Dashboard", path: "/org/dashboard" },
+        { icon: ClipboardCheck, label: "Requests", path: "/org/requests" },
+        { icon: ArrowLeftRight, label: "Transactions", path: "/org/transactions" },
+        { icon: Boxes, label: "Inventory", path: "/inventory" },
       ],
     },
     {
       section: "Quick Access",
       pills: [
-        { label: "Nearby Help", path: "/nearby-help" },
-        { label: "Profile", path: "/profile" },
+        { icon: MapPin, label: "Nearby Help", path: "/nearby-help" },
+        { icon: UserRound, label: "Profile", path: "/profile" },
       ],
     },
   ],
@@ -111,19 +112,6 @@ export default function CommandPanel() {
 
   return (
     <aside className="command-panel">
-      {/* ── Header ── */}
-      <div className="cp-header">
-        <Link to="/" className="cp-brand">
-          <div className="cp-brand-icon">🩸</div>
-          <div>
-            <div className="cp-brand-text">BloodBank</div>
-            <div className="cp-brand-sub">Command Center</div>
-          </div>
-        </Link>
-
-
-      </div>
-
       {/* ── Role Badge ── */}
       <div className="cp-role-badge">
         <span className="cp-role-dot"></span>
@@ -138,13 +126,15 @@ export default function CommandPanel() {
 
             {/* Standard nav items */}
             {section.items &&
-              section.items.map((item) => (
+              section.items.map((item) => {
+                const Icon = item.icon;
+                return (
                 <Link
                   key={item.path}
                   to={item.path}
                   className={`cp-nav-item ${location.pathname === item.path ? "active" : ""}`}
                 >
-                  <i className={`bi ${item.icon} cp-nav-icon`}></i>
+                  <Icon className="cp-nav-icon" aria-hidden="true" strokeWidth={1.9} />
                   <span>{item.label}</span>
                   {item.badge && (
                     <span className={`cp-nav-badge ${item.badgeType || ""}`}>
@@ -152,20 +142,25 @@ export default function CommandPanel() {
                     </span>
                   )}
                 </Link>
-              ))}
+                );
+              })}
 
             {/* Floating pills */}
             {section.pills && (
               <div className="cp-pills staggered">
-                {section.pills.map((pill) => (
+                {section.pills.map((pill) => {
+                  const Icon = pill.icon;
+                  return (
                   <Link
                     key={pill.path}
                     to={pill.path}
-                    className={`cp-pill ${location.pathname === pill.path ? "active" : ""}`}
+                    className={`cp-nav-item ${location.pathname === pill.path ? "active" : ""}`}
                   >
+                    <Icon className="cp-nav-icon" aria-hidden="true" strokeWidth={1.9} />
                     {pill.label}
                   </Link>
-                ))}
+                  );
+                })}
               </div>
             )}
           </React.Fragment>
@@ -212,10 +207,10 @@ export default function CommandPanel() {
           <div className="cp-user-role">{ROLE_LABELS[role] || role}</div>
         </div>
         <Link to="/profile" className="cp-footer-btn" title="Settings">
-          <i className="bi bi-gear"></i>
+          <Settings size={16} aria-hidden="true" />
         </Link>
         <button className="cp-footer-btn" title="Logout" onClick={logout}>
-          <i className="bi bi-box-arrow-right"></i>
+          <LogOut size={16} aria-hidden="true" />
         </button>
       </div>
     </aside>

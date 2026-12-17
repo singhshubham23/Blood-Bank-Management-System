@@ -17,7 +17,7 @@ export default function OrgRequests() {
   useEffect(load, []);
 
   return (
-    <div className="container py-4" style={{ background: "#f8faff", minHeight: "100vh" }}>
+    <div className="container py-4" style={{ background: "#FFF5F8", minHeight: "100vh" }}>
       <div className="d-flex align-items-center gap-2 mb-3">
         <i className="bi bi-clipboard-pulse text-warning" style={{ fontSize: "28px" }}></i>
         <h3 className="fw-bold text-warning">Manage Requests</h3>

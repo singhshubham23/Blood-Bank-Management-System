@@ -17,33 +17,26 @@ export default function Login() {
   };
 
   return (
-    <div
-      className="d-flex justify-content-center align-items-center min-vh-100"
-      style={{
-        background: "linear-gradient(135deg, #ff4b5c 0%, #ff6f61 100%)",
-      }}
-    >
-      <div className="col-12 col-sm-10 col-md-6 col-lg-5">
-        <div className="card shadow-lg border-0 rounded-4 overflow-hidden">
-          <div className="bg-danger text-center py-4">
-            <i className="bi bi-droplet-fill text-white display-4 mb-2"></i>
-            <h2 className="text-white fw-bold">Welcome Back!</h2>
+    <div className="auth-page">
+      <div className="auth-shell">
+        <section className="auth-story">
+          <Link to="/" className="auth-brand"><i className="bi bi-droplet-fill" /> BloodBank</Link>
+          <span className="auth-kicker">WELCOME BACK</span>
+          <h1>Your community<br />is counting on you.</h1>
+          <p>Sign in to manage requests, check availability, and stay connected to the care happening around you.</p>
+          <div className="auth-story-note"><i className="bi bi-shield-check" /> A safer way to coordinate community care</div>
+        </section>
+        <section className="auth-panel">
+          <div className="auth-panel-heading">
+            <span className="auth-icon"><i className="bi bi-person-check" /></span>
+            <h2>Sign in to BloodBank</h2>
+            <p>Enter your details to continue to your account.</p>
           </div>
-          <div className="card-body p-4">
-            <AuthForm mode="login" onSubmit={handleLogin} />
-            <div className="text-center mt-3">
-              <small className="text-muted">
-                Don't have an account?{" "}
-                <Link to="/register" className="text-danger fw-semibold">
-                  Register
-                </Link>
-              </small>
-            </div>
+          <AuthForm mode="login" onSubmit={handleLogin} />
+          <div className="auth-switch">
+            New to BloodBank? <Link to="/register">Create an account</Link>
           </div>
-        </div>
-        <div className="text-center text-white mt-4">
-          <small>BloodBank © 2025. Donate Blood, Save Lives.</small>
-        </div>
+        </section>
       </div>
     </div>
   );

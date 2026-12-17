@@ -28,7 +28,7 @@ export default function OrgInventory() {
   if (!inventory) return "Loading...";
 
   return (
-    <div className="container py-4" style={{ background: "#fef7f7", minHeight: "100vh" }}>
+    <div className="container py-4" style={{ background: "#FFF5F8", minHeight: "100vh" }}>
       <div className="d-flex align-items-center gap-2 mb-3">
         <i className="bi bi-pencil-square text-danger" style={{ fontSize: "28px" }}></i>
         <h3 className="fw-bold text-danger">Manage Inventory</h3>

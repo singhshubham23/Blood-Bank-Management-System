@@ -43,7 +43,7 @@ router.get("/inventory", async (req, res) => {
     if (cached) return res.json(cached);
 
     const inv = await Inventory.find({})
-      .populate("orgId", "name email role")
+      .populate("orgId", "name email phone role location")
       .sort({ bloodBankName: 1 });
 
     await setCache("cache:adminInventory", inv, 30);

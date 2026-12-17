@@ -18,6 +18,7 @@ import requestRoutes from "./routes/requests";
 import inventoryRoutes from "./routes/inventory";
 import transactionRoutes from "./routes/transactions";
 import nearbyRoutes from "./routes/nearby";
+import placesRoutes from "./routes/places";
 
 const app = express();
 const server = http.createServer(app);
@@ -54,8 +55,6 @@ app.use(morgan("dev"));
 const authLimiter = rateLimit({ windowMs: 60 * 100000, max: 100 });
 app.use("/api/auth", authLimiter);
 
-connectDB();
-
 app.use("/api/auth", authRoutes);
 app.use("/api/requests", requestRoutes);
 app.use("/api/inventory", inventoryRoutes);
@@ -63,12 +62,29 @@ app.use("/api/transactions", transactionRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/organisation", organizationRoutes);
 app.use("/api/nearby", nearbyRoutes);
+app.use("/api/places", placesRoutes);
 
 app.get("/", (req, res) => {
   res.json({ ok: true, message: "BloodBank API running" });
 });
 
 const PORT = process.env.PORT || 5000;
-server.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+
+async function startServer() {
+  try {
+    await connectDB();
+    server.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unknown connection error";
+    console.error("Unable to start backend: MongoDB connection failed.");
+    console.error(message);
+    console.error(
+      "Check MONGO_URI, confirm the Atlas cluster is running, and allow your current IP in Atlas Network Access."
+    );
+    process.exitCode = 1;
+  }
+}
+
+void startServer();

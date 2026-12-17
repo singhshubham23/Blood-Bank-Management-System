@@ -237,7 +237,7 @@ export default function DigitalCard() {
           <div className="w-full overflow-hidden rounded-3xl shadow-xl border border-slate-200/50 scale-[0.9] sm:scale-100 origin-top h-[540px] sm:h-[600px] w-[430px] flex shrink-0">
             <div
               ref={cardRef}
-              className="w-[430px] h-[600px] text-white p-8 relative flex flex-col justify-between bg-gradient-to-br from-[#1c0205] via-[#5f0918] to-[#0d131f] overflow-hidden select-none shrink-0"
+              className="w-[430px] h-[600px] text-white p-8 relative flex flex-col justify-between bg-gradient-to-br from-[#10172A] via-[#C8103D] to-[#10172A] overflow-hidden select-none shrink-0"
               style={{
                 fontFamily: "'Inter', sans-serif"
               }}
